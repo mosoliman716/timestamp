@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timestamp Microservice</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.6;
+        padding: 2rem;
+        max-width: 60rem;
+        margin: auto;
+      }
+      code {
+        background: #f4f4f4;
+        padding: 0.1rem 0.3rem;
+        border-radius: 4px;
+      }
+      a { color: #0b69ff; }
+      ul { margin: 0.5rem 0 1rem; }
+      pre { background: #f9f9f9; padding: 1rem; border-radius: 8px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Timestamp Microservice</h1>
+    <p>
+      Drop-in solution for the
+      <a href="https://timestamp-microservice.freecodecamp.rocks/" target="_blank" rel="noreferrer">freeCodeCamp</a>
+      challenge.
+    </p>
+
+    <h2>Usage</h2>
+    <ul>
+      <li><a href="/api">/api</a> → current time</li>
+      <li><a href="/api/2015-12-25">/api/2015-12-25</a></li>
+      <li><a href="/api/1451001600000">/api/1451001600000</a></li>
+      <li>
+        <a href="/api/InvalidDate">/api/InvalidDate</a> →
+        <code>{"error":"Invalid Date"}</code>
+      </li>
+    </ul>
+
+    <p>Response format:</p>
+    <pre>{
+  "unix": 1451001600000,
+  "utc": "Fri, 25 Dec 2015 00:00:00 GMT"
+}</pre>
+
+    <p><em>Note:</em> Valid dates are parsed with <code>new Date()</code> and output uses <code>toUTCString()</code> (GMT), matching FCC tests.</p>
+  </body>
+</html>
